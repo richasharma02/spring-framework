@@ -1,12 +1,10 @@
-name: "Advanced CodeQL Analysis"
+name: "CodeQL Analysis"
 
 on:
-  push:
-    branches: [ main ]
   pull_request:
-    branches: [ main ]
-  schedule:
-    - cron: '0 0 * * 0'  # Weekly scan on Sunday at midnight UTC
+    branches: [ main ]  # Triggers when a PR is opened/updated against the main branch
+  # Removed the 'push' trigger to avoid scanning on every push
+  # Removed the 'schedule' trigger to avoid weekly scans
 
 jobs:
   analyze:
