@@ -34,9 +34,9 @@ jobs:
       with:
         distribution: 'temurin'
         java-version: '17'
-
-    - name: Build with Gradle (no tests)
-      run: ./gradlew assemble
+        
+    - name: Build with Gradle (with tests)
+      run: ./gradlew build  # Ensure everything is built, including tests.
 
     - name: Perform CodeQL Analysis
       uses: github/codeql-action/analyze@v3
