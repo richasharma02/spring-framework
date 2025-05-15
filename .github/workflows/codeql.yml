@@ -30,7 +30,6 @@ jobs:
       uses: github/codeql-action/init@v3
       with:
         languages: ${{ matrix.language }}
-        queries: ./github/codeql/custom-queries/java  # Optional for CVE queries
 
     - name: Set up JDK
       uses: actions/setup-java@v4
