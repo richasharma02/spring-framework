@@ -1,31 +1,38 @@
-name: Spring Framework CVE-2024-38819 Detection
+name: CodeQL
 
 on:
   push:
-    branches:
-      - main
+    branches: [ main ]
   pull_request:
-    branches:
-      - main
+    branches: [ main ]
 
 jobs:
   analyze:
+    name: Analyze
     runs-on: ubuntu-latest
+
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [ 'java' ]
+
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v2
+    - name: Checkout repository
+      uses: actions/checkout@v4
 
-      - name: Set up CodeQL
-        uses: github/codeql-action/setup-codeql@v2
+    - name: Initialize CodeQL
+      uses: github/codeql-action/init@v3
+      with:
+        languages: ${{ matrix.language }}
+        queries: ./queries  # your custom query folder
 
-      - name: Initialize CodeQL database
-        run: |
-          codeql database init --language=java
+    - name: Build project
+      run: ./mvnw clean install -DskipTests
 
-      - name: Build the code
-        run: |
-          ./mvnw clean install
-
-      - name: Run CodeQL analysis
-        run: |
-          codeql database analyze --format=sarif-latest --output=codeql-results.sarif --queries=./queries/cve-2024-38819.ql
+    - name: Perform CodeQL Analysis
+      uses: github/codeql-action/analyze@v3
